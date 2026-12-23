@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f5">
+  <meta name="description" content="Pause before you tap. Check a suspicious message for common scam warning signs and learn safer next steps.">
+  <title>SafeClick — Pause before you tap</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="SafeClick home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 34 9v9.2c0 9.1-5.9 15.5-14 18.3-8.1-2.8-14-9.2-14-18.3V9l14-5.5Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="m13.5 20.2 4.2 4.1 8.8-9" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="brand-name">Safe<span>Click</span></span>
+    </a>
+    <nav class="header-nav" aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="#learn">Learn</a></nav>
+    <a class="header-cta" href="#checker">Check a message <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> A calmer way to check</div>
+        <h1>Pause before<br>you <span class="title-accent">tap.</span></h1>
+        <p class="hero-description">Got a message that feels off? Check it for common scam warning signs and get a clearer next step.</p>
+        <div class="hero-points">
+          <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9"/></svg> Clear reasons</span>
+          <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9"/></svg> No links opened</span>
+          <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9"/></svg> No message history</span>
+        </div>
+      </div>
+      <div class="hero-note" aria-label="SafeClick purpose">
+        <div class="note-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3 27 7.4v7.2c0 7.2-4.6 12.1-11 14.4C9.6 26.7 5 21.8 5 14.6V7.4L16 3Z" stroke="currentColor" stroke-width="1.8"/><path d="M11.2 16.2 14.3 19l6.5-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><strong>A moment to think.</strong><span>A little awareness can make a big difference.</span></div>
+      </div>
+    </section>
+
+    <section class="checker-section wrap" id="checker" aria-labelledby="checker-heading">
+      <div class="checker-heading-row">
+        <div><div class="section-kicker">MESSAGE + LINK CHECKER</div><h2 id="checker-heading">What would you like to check?</h2></div>
+        <div class="engine-label"><span class="engine-dot"></span> Rule-based check</div>
+      </div>
+      <div class="checker-grid">
+        <form class="input-card" id="checker-form">
+          <label for="message-input" class="input-label">Paste a suspicious message or link</label>
+          <p class="input-hint" id="input-hint">Include the full text so the checker can look for patterns together.</p>
+          <textarea id="message-input" name="message" maxlength="8000" aria-describedby="input-hint privacy-note char-count" placeholder="Example: Your account will be suspended today. Verify now to avoid losing access…"></textarea>
+          <div class="textarea-footer"><span id="char-count" aria-live="polite">0 / 8,000</span><button class="text-button" type="button" id="sample-button">Try a sample <span aria-hidden="true">↗</span></button></div>
+          <div class="privacy-note" id="privacy-note">
+            <span class="lock-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><rect x="4.5" y="8.5" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8.5V6a3 3 0 0 1 6 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            <span><strong>Analysis only does not save your message.</strong> It is sent to this server for analysis. Training is always optional: if you label and confirm, the full text is saved with that label. Avoid private details.</span>
+          </div>
+          <div class="form-actions"><button class="primary-button" type="submit" id="check-button"><span class="button-label">Check this message</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="clear-button" type="button" id="clear-button">Clear</button></div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+
+        <section class="result-card" id="result-card" aria-label="Check result" aria-live="polite" aria-busy="false">
+          <div class="result-topline"><span class="result-label">YOUR CHECK</span><span class="result-state"><span class="result-state-dot"></span><span id="result-state-text">Ready when you are</span></span></div>
+          <div class="empty-state" id="empty-state">
+            <div class="empty-art" aria-hidden="true"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-shield"><svg viewBox="0 0 48 48" fill="none"><path d="M24 5 40 11v10.5c0 10.3-6.6 17.6-16 21.1C14.6 39.1 8 31.8 8 21.5V11l16-6Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><path d="m17 23.5 4.7 4.5 9.8-10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <h3>Your result will appear here</h3><p>Paste a message to see its warning signs and safer next steps.</p><div class="empty-reminder"><span aria-hidden="true">✳</span> A low score doesn’t prove a message is safe.</div>
+          </div>
+          <div class="analysis-state" id="analysis-state" hidden>
+            <div class="score-row">
+              <div class="score-ring" id="score-ring" data-level="clear" role="progressbar" aria-label="Indicator score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="ring-track" cx="40" cy="40" r="34"/><circle class="ring-value" id="ring-value" cx="40" cy="40" r="34" stroke-dasharray="0 214"/></svg><div class="score-copy"><strong id="score-value">0</strong><span>of 100</span></div></div>
+              <div class="score-message"><span class="risk-pill" id="risk-pill" data-level="clear">No strong signals</span><h3 id="result-title">No strong signals found</h3><p id="result-summary"></p></div>
+            </div>
+            <div class="score-disclaimer"><span aria-hidden="true">ⓘ</span> Indicator score, not a probability or verdict.</div>
+            <div class="ml-panel">
+              <div class="ml-heading"><div><h4>Learned text patterns</h4><span id="ml-method">Multinomial Naive Bayes</span></div><div class="ml-value"><strong id="ml-score">—</strong><span>model score</span></div></div>
+              <progress id="ml-progress" max="100" value="50" aria-label="Machine learning model score"></progress>
+              <p id="ml-explanation">Compares this text with patterns learned from historical SMS examples and explicitly shared labels.</p>
+              <p class="ml-validation" id="ml-validation"></p>
+            </div>
+            <div class="signals-block"><div class="result-subheading"><h4>Why it was flagged</h4><span id="signal-count">0 patterns</span></div><ul class="signal-list" id="signal-list"></ul></div>
+            <div class="steps-block"><h4>Safer next steps</h4><ul class="steps-list" id="steps-list"></ul></div>
+            <div class="feedback-panel">
+              <h4>Help improve the model</h4>
+              <p>Nothing is used for training automatically. You can label this text and choose whether to share it.</p>
+              <div class="feedback-actions"><button type="button" data-feedback-label="scam">Likely scam</button><button type="button" data-feedback-label="legitimate">Legitimate</button></div>
+              <p id="feedback-status" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <p class="checker-limit">SafeClick looks at text and visible links only. It does not open links, inspect images, or assess calls.</p>
+    </section>
+
+    <section class="how-section wrap" id="how-it-works" aria-labelledby="how-heading">
+      <div class="section-intro"><div class="section-kicker">SIMPLE BY DESIGN</div><h2 id="how-heading">A clearer decision in three steps.</h2><p>No jargon. Just the signals that stood out and what you can do next.</p></div>
+      <div class="steps-grid">
+        <article class="how-card"><span class="step-number">01</span><div class="how-icon icon-paste" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5h-2a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9 3.5h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6"/><path d="M10 8h4m-4 4h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3>Paste</h3><p>Add the message or link that made you pause.</p></article>
+        <article class="how-card"><span class="step-number">02</span><div class="how-icon icon-score" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18V9m5 9V5m5 13v-6m5 6V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2.5 21h19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><h3>Check</h3><p>Known warning patterns are scored together.</p></article>
+        <article class="how-card"><span class="step-number">03</span><div class="how-icon icon-learn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5a8.5 8.5 0 0 0-5.1 15.3c.7.5 1.1 1.1 1.1 1.7h8c0-.6.4-1.2 1.1-1.7A8.5 8.5 0 0 0 12 3.5Z" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 20.5h5m-4.5-4h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3>Understand</h3><p>Review the reasons and choose a safer next step.</p></article>
+      </div>
+    </section>
+
+    <section class="learn-section" id="learn" aria-labelledby="learn-heading">
+      <div class="wrap learn-inner">
+        <div class="section-intro learn-intro"><div class="section-kicker">A FEW THINGS TO NOTICE</div><h2 id="learn-heading">Scams often share familiar signals.</h2><p>One clue alone doesn’t prove anything. Look at the whole message and verify independently.</p></div>
+        <div class="learn-grid">
+          <article class="learn-card"><div class="learn-icon learn-clock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><div><h3>Pressure to act fast</h3><p>“Today”, “right now”, or a deadline can make it harder to stop and check.</p></div></article>
+          <article class="learn-card"><div class="learn-icon learn-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="10" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><div><h3>Requests for secrets</h3><p>Never share one-time codes, passwords, or PINs in response to a message.</p></div></article>
+          <article class="learn-card"><div class="learn-icon learn-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9.5 14.5 14.5 9.5m-7 8H6a4 4 0 0 1 0-8h4m4-3h4a4 4 0 0 1 0 8h-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><div><h3>Links and look-alike addresses</h3><p>Don’t trust a link just because a message uses a familiar name or logo.</p></div></article>
+          <article class="learn-card"><div class="learn-icon learn-gift" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10h16v11H4zM3 7h18v3H3zM12 7v14m0-14H8.8a2.3 2.3 0 1 1 2.1-3.2L12 7Zm0 0h3.2a2.3 2.3 0 1 0-2.1-3.2L12 7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div><h3>Fees for a “reward”</h3><p>Be wary when a prize, job, or offer asks you to pay first.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="purpose-section wrap" aria-label="SafeClick purpose">
+      <div class="purpose-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 27 8v7.2c0 7.2-4.6 12.1-11 14.3C9.6 27.3 5 22.4 5 15.2V8l11-4.5Z" stroke="currentColor" stroke-width="1.8"/><path d="m11 16.2 3.2 3.1 6.8-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><span class="section-kicker">SAFER DIGITAL HABITS</span><h2>Knowledge is a useful first line of defense.</h2><p>SafeClick supports digital literacy and safer online interactions. This project is not officially endorsed by the United Nations or its agencies.</p></div>
+      <div class="purpose-tags"><span>Learning</span><span>Awareness</span><span>Safer choices</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-main">
+      <a class="brand footer-brand" href="#top" aria-label="SafeClick home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 34 9v9.2c0 9.1-5.9 15.5-14 18.3-8.1-2.8-14-9.2-14-18.3V9l14-5.5Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="m13.5 20.2 4.2 4.1 8.8-9" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">Safe<span>Click</span></span></a>
+      <p class="footer-tagline">Help people pause before they act.</p>
+      <div class="footer-help"><span>In India, report online financial fraud at</span> <a href="tel:1930">1930</a><span> or visit the</span> <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">National Cyber Crime Reporting Portal ↗</a>.</div>
+    </div>
+    <div class="wrap footer-bottom"><span>Rule-based guidance can miss new scam tactics. It cannot confirm safety.</span><span>Made for awareness and learning.</span></div>
+  </footer>
+  <dialog class="feedback-dialog" id="feedback-dialog" aria-labelledby="feedback-dialog-title">
+    <form method="dialog">
+      <h2 id="feedback-dialog-title">Share a labeled example?</h2>
+      <p>The full text and your label will be sent to this SafeClick server and stored in its training data. Review the text below, and share only if it contains no private information.</p>
+      <pre id="feedback-preview"></pre>
+      <label><input type="checkbox" id="feedback-consent"> I want to send and store this text with my chosen label.</label>
+      <div class="feedback-dialog-actions"><button type="button" id="cancel-feedback">Cancel</button><button type="button" id="confirm-feedback" disabled>Share example</button></div>
+      <p id="feedback-error" role="alert" hidden></p>
+    </form>
+  </dialog>
+</body>
+</html>

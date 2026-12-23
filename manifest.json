@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "SafeClick — Scam Monitor",
+  "version": "1.0.0",
+  "description": "Opt-in, on-device scanning for common scam message signals.",
+  "permissions": ["storage", "scripting"],
+  "optional_host_permissions": ["<all_urls>"],
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "http://127.0.0.1:3000/*"
+  ],
+  "background": { "service_worker": "extension-service-worker.js" },
+  "action": { "default_popup": "extension-popup.html", "default_title": "SafeClick scam monitor" }
+}

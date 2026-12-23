@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f5">
+  <title>SafeClick — Reports inbox</title>
+  <link rel="stylesheet" href="/reports.css">
+  <script src="/reports.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="SafeClick home"><span class="mark" aria-hidden="true">✓</span><span>SafeClick</span></a>
+    <span class="owner-label">LOCAL REPORTS INBOX</span>
+  </header>
+  <main class="page">
+    <div class="page-heading">
+      <div><p class="eyebrow">OWNER VIEW</p><h1>Shared reports</h1><p class="intro">Samples people chose to label and share with this SafeClick server.</p></div>
+      <button id="refresh-button" type="button">Refresh reports</button>
+    </div>
+    <div class="local-note"><strong>This inbox is on this computer.</strong> It shows reports saved by the local server. Automatic browser scans are not uploaded.</div>
+    <section class="stats" aria-label="Report totals">
+      <article><span>Total reports</span><strong id="total-count">—</strong></article>
+      <article><span>Likely scam</span><strong id="scam-count">—</strong></article>
+      <article><span>Legitimate</span><strong id="legitimate-count">—</strong></article>
+      <article><span>Model labels</span><strong id="training-count">—</strong></article>
+    </section>
+    <section class="report-section" aria-labelledby="reports-heading">
+      <div class="list-heading"><div><h2 id="reports-heading">Submitted examples</h2><p id="list-count">Loading reports…</p></div>
+        <div class="filters"><label><span class="sr-only">Filter by label</span><select id="label-filter"><option value="all">All labels</option><option value="scam">Likely scam</option><option value="legitimate">Legitimate</option></select></label><label><span class="sr-only">Search reports</span><input id="search-input" type="search" placeholder="Search report text"></label></div>
+      </div>
+      <div class="report-list" id="report-list" aria-live="polite"></div>
+      <p class="error" id="error-message" role="alert" hidden></p>
+    </section>
+    <p class="privacy-footnote">Shared report text is stored in <code>data/feedback.jsonl</code> and used as labeled training input. Treat it as sensitive. Remove the file and restart the server to clear these examples.</p>
+  </main>
+</body>
+</html>

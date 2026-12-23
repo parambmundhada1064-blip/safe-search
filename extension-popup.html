@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafeClick Monitor</title>
+  <link rel="stylesheet" href="extension-popup.css">
+  <script src="extension-popup.js" defer></script>
+</head>
+<body>
+  <header class="popup-header">
+    <span class="logo-mark" aria-hidden="true">✓</span>
+    <div><strong>SafeClick</strong><span>Scam Monitor</span></div>
+    <span class="connection" id="server-status">Connecting…</span>
+  </header>
+
+  <main>
+    <section class="monitor-card" aria-labelledby="monitor-heading">
+      <div class="section-row"><div><h1 id="monitor-heading">Continuous scan</h1><p id="monitor-description">Scan visible page text on websites you allow.</p></div><span class="state-pill" id="monitor-state">OFF</span></div>
+      <button class="toggle-button" id="monitor-toggle" type="button">Turn on monitoring</button>
+      <p class="permission-copy">Chrome will ask for permission to read pages across websites. Scans stay on this device; nothing is uploaded automatically. You can turn monitoring off here anytime. Some protected pages cannot be scanned.</p>
+    </section>
+
+    <section class="scan-card" aria-labelledby="scan-heading">
+      <div class="section-row"><h2 id="scan-heading">This tab</h2><span class="scan-time" id="scan-time">Waiting for a scan</span></div>
+      <div class="no-result" id="no-result">Open a web page with monitoring on. SafeClick checks its text for common warning patterns.</div>
+      <div class="scan-result" id="scan-result" hidden>
+        <div class="score-row"><div class="rule-score"><strong id="rule-score">0</strong><span>rule score</span></div><div class="ml-score"><span>Learned pattern score</span><strong id="ml-score">—</strong></div></div>
+        <p class="scan-summary" id="scan-summary"></p>
+        <ul class="signal-list" id="signal-list"></ul>
+        <p class="clear-note" id="clear-note" hidden>No strong signals were found. This does not prove the page is safe.</p>
+      </div>
+    </section>
+
+    <section class="learn-card" aria-labelledby="learn-heading">
+      <h2 id="learn-heading">Improve the model</h2>
+      <p>Scans are never used for training automatically. You can choose a label and share this page with your SafeClick server.</p>
+      <div class="label-actions"><button type="button" class="label-button suspicious" data-label="scam">Likely scam</button><button type="button" class="label-button legitimate" data-label="legitimate">Legitimate</button></div>
+      <p class="contribution-status" id="contribution-status" aria-live="polite"></p>
+    </section>
+
+    <section class="model-card" aria-labelledby="model-heading">
+      <div class="section-row"><h2 id="model-heading">Learning data</h2><span class="model-name">Naive Bayes</span></div>
+      <p id="model-count">Loading model details…</p>
+      <p class="model-limits" id="model-metrics"></p>
+      <p class="model-source">Baseline: historical UCI SMS Spam Collection. This is a starting point, not a current scam feed.</p>
+      <a class="reports-link" href="http://127.0.0.1:3000/reports" target="_blank" rel="noopener noreferrer">Open saved reports ↗</a>
+    </section>
+
+    <footer>Rule and ML indicators can be wrong. Never share OTPs, passwords, or private page content.</footer>
+  </main>
+
+  <dialog id="consent-dialog" aria-labelledby="consent-heading">
+    <form method="dialog" class="consent-form">
+      <h2 id="consent-heading">Share a labeled example?</h2>
+      <p id="consent-copy">This sends the visible text from this tab to your SafeClick server. The server stores the text and your label to train the model. Review the excerpt and do not share private content.</p>
+      <pre id="sample-preview"></pre>
+      <label class="consent-check"><input type="checkbox" id="consent-checkbox"><span>I want to send and store this page text with my chosen label.</span></label>
+      <div class="dialog-actions"><button type="button" id="cancel-share" class="cancel-button">Cancel</button><button type="button" id="confirm-share" class="confirm-button" disabled>Send example</button></div>
+      <p class="dialog-error" id="dialog-error" role="alert" hidden></p>
+    </form>
+  </dialog>
+</body>
+</html>
